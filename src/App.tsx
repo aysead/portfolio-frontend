@@ -11,6 +11,7 @@ import { Terminal, Menu, X } from "lucide-react";
 import "./App.css"; 
 import { translations } from "./translations";
 import NotesPage from "./pages/NotesPage";
+import ChatWidget from "./components/ChatWidget";
 
 const editorialTheme = createTheme({
   typography: {
@@ -269,6 +270,7 @@ export default function App() {
       <BrowserRouter>
         <AnimatedRoutes notes={notes} lang={lang} setLang={setLang} t={t} />
       </BrowserRouter>
+      <ChatWidget apiUrl={API_BASE_URL} t={t.chat} />
     </ThemeProvider>
   );
 }
