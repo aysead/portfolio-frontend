@@ -18,6 +18,8 @@ export interface Copy {
     error: string; rateLimit: string; disclaimer: string;
   };
   cat: { title: string; hint: string };
+  projectsTitle: string;
+  projects: { name: string; about: string }[];
   timelineTitle: string;
   timeline: { year: string; text: string }[];
   closing: string;
@@ -27,9 +29,9 @@ export interface Copy {
 export const content: Record<Lang, Copy> = {
   tr: {
     name: "Ayşe Asena Dağcı",
-    role: "Yazılım Geliştirici · Ankara",
+    role: "Kıdemli Yazılım Tasarım Mühendisi",
     nav: { notes: "Notlar", articles: "Yazılar", timeline: "Yolculuk", contact: "İletişim", switchTo: "English" },
-    headline: "Ayşe'yi merak mı ediyorsunuz? RAG destekli asistanına sorun.",
+    headline: "Merhaba, ben Ayşe.",
     questions: [
       { q: "Ayşe şu an ne yapıyor?" },
       { q: "Yapay zekâ alanında neler biliyor?" },
@@ -45,10 +47,17 @@ export const content: Record<Lang, Copy> = {
       disclaimer: "Yapay zekâ cevapları hatalı olabilir. Mesajlar EVREN yapay zekâ platformunda işlenir; kişisel bilgi yazmayın.",
     },
     cat: { title: "Bir de oynayarak gezin", hint: "Kediye tıklayın" },
+    projectsTitle: "Projelerim",
+    projects: [
+      { name: "LumiaApp", about: "Günlük motivasyon uygulaması" },
+      { name: "Maç Kaçta", about: "Canlı maç programı ve yayın kanalları" },
+      { name: "RAG asistanı", about: "Bu sitedeki soru-cevap sistemi" },
+      { name: "Kedi dünyası", about: "Birlikte gezilen 3B portfolyo" },
+    ],
     timelineTitle: "Yolculuk",
     timeline: [
       { year: "2017", text: "Gazi Üniversitesi, Bilgisayar Mühendisliği" },
-      { year: "2022", text: "ASELSAN, Yazılım Geliştirici" },
+      { year: "2022", text: "ASELSAN, yazılım mühendisliği" },
       { year: "2025", text: "LumiaApp ve Maç Kaçta" },
       { year: "2026", text: "Hacettepe, Yapay Zekâ yüksek lisansı" },
     ],
@@ -57,9 +66,9 @@ export const content: Record<Lang, Copy> = {
   },
   en: {
     name: "Ayse Asena Dagci",
-    role: "Software Developer · Ankara",
+    role: "Senior Software Design Engineer",
     nav: { notes: "Notes", articles: "Articles", timeline: "Timeline", contact: "Contact", switchTo: "Türkçe" },
-    headline: "Curious about Ayse? Ask the RAG-powered assistant.",
+    headline: "Hi, I'm Ayse.",
     questions: [
       { q: "What is Ayse doing now?" },
       { q: "What is Ayse's AI experience?" },
@@ -75,10 +84,17 @@ export const content: Record<Lang, Copy> = {
       disclaimer: "AI answers may be wrong. Messages are processed by the EVREN AI platform; please don't share personal data.",
     },
     cat: { title: "Or explore it as a game", hint: "Click the cat" },
+    projectsTitle: "My projects",
+    projects: [
+      { name: "LumiaApp", about: "Daily motivation app" },
+      { name: "Maç Kaçta", about: "Live match times and TV channels" },
+      { name: "RAG assistant", about: "The Q&A system on this site" },
+      { name: "Cat world", about: "A 3D portfolio you explore together" },
+    ],
     timelineTitle: "Timeline",
     timeline: [
       { year: "2017", text: "Gazi University, Computer Engineering" },
-      { year: "2022", text: "ASELSAN, Software Developer" },
+      { year: "2022", text: "ASELSAN, software engineering" },
       { year: "2025", text: "LumiaApp and Maç Kaçta" },
       { year: "2026", text: "Hacettepe University, MSc in AI" },
     ],
