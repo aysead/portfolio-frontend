@@ -2,18 +2,22 @@ import * as THREE from "three";
 import * as CANNON from "cannon-es";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { Lang } from "../content";
+import { joinPresence, type Pose } from "./presence";
 import { createSound, type Material } from "./sound";
 import { stations, type StationId } from "./stations";
 
 const ISLAND = 23;
 const CAT_R = 0.55;
 const SPAWN = new CANNON.Vec3(0, 3, 4);
+const MAX_GUESTS = 12;
+const COATS = ["#e8953f", "#8d8f96", "#4a3a36", "#c9a06a", "#6f7f9c", "#b5654a"];
 
 export interface WorldEvents {
   onReady(): void;
   onError(): void;
   onStation(id: StationId | null): void;
   onScore(score: number): void;
+  onGuests(count: number): void;
   onSecret(key: string, found: number): void;
 }
 
@@ -74,6 +78,7 @@ export function startWorld(container: HTMLElement, lang: Lang, events: WorldEven
   const catBody = new CANNON.Body({ mass: 4, shape: new CANNON.Sphere(CAT_R), fixedRotation: true, allowSleep: false,
     material: paws });
   catBody.position.copy(SPAWN);
+  catBody.position.x += (Math.random() - 0.5) * 4; // so friends don't appear inside each other
   world.addBody(catBody);
 
   // ---- scenery ------------------------------------------------------------
@@ -194,6 +199,7 @@ export function startWorld(container: HTMLElement, lang: Lang, events: WorldEven
       return node;
     };
 
+    catTemplate = take("Cat");
     const catModel = take("Cat");
     cat.add(catModel);
     head = catModel.getObjectByName("Head");
@@ -268,6 +274,61 @@ export function startWorld(container: HTMLElement, lang: Lang, events: WorldEven
     head!.add(crown);
   };
 
+  // ---- other visitors ------------------------------------------------------
+  interface Guest { view: THREE.Group; legs: THREE.Object3D[]; coats: THREE.Material[]; pose: Pose; walk: number }
+  const guests = new Map<string, Guest>();
+  let presence: ReturnType<typeof joinPresence> | null = null;
+  let catTemplate: THREE.Object3D | undefined;
+  let lastSent = 0;
+
+  const addGuest = (id: string, pose: Pose) => {
+    const view = catTemplate!.clone(true) as THREE.Group;
+    // The same visitor gets the same coat for everyone.
+    const coat = new THREE.Color(COATS[[...id].reduce((sum, c) => sum + c.charCodeAt(0), 0) % COATS.length]);
+    const painted = new Map<THREE.Material, THREE.Material>();
+    view.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const original = o.material as THREE.MeshStandardMaterial;
+      const hsl = original.color.getHSL({ h: 0, s: 0, l: 0 }, THREE.SRGBColorSpace);
+      if (hsl.l < 0.8) return; // eyes, nose and ears keep their colours
+      if (!painted.has(original)) {
+        const copy = original.clone();
+        copy.color.copy(coat);
+        painted.set(original, copy);
+      }
+      o.material = painted.get(original)!;
+    });
+    view.position.set(pose[0], pose[1], pose[2]);
+    scene.add(view);
+    const guest = { view, legs: ["LegFL", "LegFR", "LegBL", "LegBR"].map((n) => view.getObjectByName(n)!), coats: [...painted.values()], pose, walk: 0 };
+    guests.set(id, guest);
+    events.onGuests(guests.size);
+    return guest;
+  };
+  const removeGuest = (id: string) => {
+    const guest = guests.get(id);
+    if (!guest) return;
+    scene.remove(guest.view);
+    guest.coats.forEach((m) => m.dispose());
+    guests.delete(id);
+    events.onGuests(guests.size);
+  };
+  const connect = () => {
+    try {
+      presence = joinPresence({
+        onPose: (id, pose) => {
+          const guest = guests.get(id);
+          if (guest) guest.pose = pose;
+          else if (guests.size < MAX_GUESTS) addGuest(id, pose);
+        },
+        onMeow: (id) => { if (guests.has(id)) sound.meow(); },
+        onLeave: removeGuest,
+      });
+    } catch (err) {
+      console.warn("Multiplayer unavailable", err);
+    }
+  };
+
   // ---- secrets & score -----------------------------------------------------
   const found = new Set<string>();
   let score = 0;
@@ -322,6 +383,7 @@ export function startWorld(container: HTMLElement, lang: Lang, events: WorldEven
   function meow() {
     sound.unlock();
     sound.meow();
+    presence?.sendMeow();
     if (Math.hypot(catBody.position.x, catBody.position.z + 13) < 4.5 && ++meows >= 3) {
       spin = Math.PI * 4;
       discover("robot");
@@ -388,6 +450,21 @@ export function startWorld(container: HTMLElement, lang: Lang, events: WorldEven
     tail.forEach((joint, i) => { joint.rotation.z = Math.sin(now / 420 - i * 0.7) * 0.14; });
     if (head) head.rotation.z = moving ? 0 : Math.sin(now / 1500) * 0.13;
 
+    // About ten updates a second is enough; guests are smoothed in between.
+    if (now - lastSent > 100) {
+      lastSent = now;
+      presence?.sendPose([cat.position.x, cat.position.y, cat.position.z, cat.rotation.y, moving ? 1 : 0]);
+    }
+    const ease = Math.min(1, 12 * dt);
+    for (const guest of guests.values()) {
+      const [x, y, z, heading, walking] = guest.pose;
+      guest.view.position.lerp(goal.set(x, y, z), ease);
+      const turn = heading - guest.view.rotation.y;
+      guest.view.rotation.y += Math.atan2(Math.sin(turn), Math.cos(turn)) * ease;
+      guest.walk += dt * 13;
+      guest.legs.forEach((leg, i) => { leg.rotation.x = walking ? Math.sin(guest.walk + (i === 1 || i === 2 ? Math.PI : 0)) * 0.65 : leg.rotation.x * 0.8; });
+    }
+
     for (const item of loose) {
       item.view.position.copy(item.body.position as unknown as THREE.Vector3);
       item.view.quaternion.copy(item.body.quaternion as unknown as THREE.Quaternion);
@@ -438,8 +515,9 @@ export function startWorld(container: HTMLElement, lang: Lang, events: WorldEven
     }
     previous = performance.now();
     renderer.setAnimationLoop(frame);
+    connect();
     events.onReady();
-    if (import.meta.env.DEV) Object.assign(window, { __world: { catBody, loose, found } });
+    if (import.meta.env.DEV) Object.assign(window, { __world: { catBody, loose, found, guests } });
   }, undefined, (err) => {
     console.error(err);
     if (!disposed) events.onError();
@@ -452,6 +530,7 @@ export function startWorld(container: HTMLElement, lang: Lang, events: WorldEven
     dispose() {
       disposed = true;
       renderer.setAnimationLoop(null);
+      presence?.leave();
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       window.removeEventListener("blur", onBlur);
