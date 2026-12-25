@@ -16,11 +16,13 @@
     "@mui/material": "^7.3.8",
     "@tailwindcss/postcss": "^4.2.1",
     "axios": "^1.13.6",
+    "cannon-es": "^0.20.0",
     "framer-motion": "^12.34.3",
     "lucide-react": "^0.575.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "react-router-dom": "^7.13.1"
+    "react-router-dom": "^7.13.1",
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.1",
@@ -28,6 +30,7 @@
     "@types/node": "^24.10.1",
     "@types/react": "^19.2.7",
     "@types/react-dom": "^19.2.3",
+    "@types/three": "^0.170.0",
     "@vitejs/plugin-react": "^5.1.1",
     "autoprefixer": "^10.4.27",
     "cypress": "^15.11.0",

@@ -1,0 +1,27 @@
+.world { position: fixed; inset: 0; overflow: hidden; background: #4a1424; color: #2a1712; font-family: Manrope, system-ui, sans-serif; }
+.world .stage { position: absolute; inset: 0; }
+.world canvas { display: block; touch-action: none; }
+.world .hud, .world .panel, .world .toast { position: absolute; background: #f4ece0; border-radius: 16px; box-shadow: 0 10px 30px #0005; }
+.world .hud { left: 12px; top: 12px; max-width: min(360px, calc(100vw - 24px)); padding: 12px 16px; font-size: 13px; line-height: 1.5; }
+.world .hud p { margin: 6px 0 0; }
+.world a { color: #7a1f33; font-weight: 700; margin-right: 14px; }
+.world button { min-height: 44px; padding: 8px 14px; border: 0; border-radius: 12px; background: #571828; color: #f4ece0; font: 600 14px Manrope, system-ui, sans-serif; cursor: pointer; }
+.world button:disabled { opacity: .55; }
+.world .actions { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; }
+.world .panel { left: 50%; bottom: 14px; transform: translateX(-50%); width: min(480px, calc(100vw - 24px)); max-height: 46vh; overflow: auto; box-sizing: border-box; padding: 18px 20px; }
+.world h2 { margin: 0 0 8px; font: 600 21px Fraunces, Georgia, serif; color: #3f0f1c; }
+.world .panel p { margin: 0 0 8px; font-size: 15px; line-height: 1.55; }
+.world .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.world .chips button { background: #e2cfb2; color: #3f0f1c; }
+.world form { display: flex; gap: 8px; margin-bottom: 8px; }
+.world input { flex: 1; min-width: 0; min-height: 44px; padding: 0 12px; border: 1px solid #c9ab87; border-radius: 12px; background: #fffaf2; font: inherit; color: inherit; }
+.world .panel .reply { padding: 10px 14px; border-radius: 12px; background: #fffaf2; white-space: pre-wrap; }
+.world .panel .fine { font-size: 12px; color: #7a5a48; }
+.world .toast { left: 50%; top: 40%; transform: translateX(-50%); padding: 16px 24px; font: 600 20px Fraunces, Georgia, serif; color: #3f0f1c; text-align: center; width: max-content; max-width: calc(100vw - 40px); }
+.world .veil { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; background: #4a1424; color: #f4ece0; }
+.world .veil + .panel { display: none; }
+@media (max-width: 760px) {
+  .world .hud p:first-of-type { display: none; }
+  .world .actions { top: auto; bottom: 14px; flex-direction: column; }
+  .world .panel { bottom: auto; top: 96px; max-height: 34vh; }
+}
