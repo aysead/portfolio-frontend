@@ -55,7 +55,6 @@ export default function HomePage({ t, noteCount, onToggleLang }: { t: Copy; note
           <div className="answer" aria-live="polite">
             {answer && <small>{answer.question}</small>}
             <p>{loading ? t.chat.thinking : error ?? answer?.text ?? t.chat.idle}</p>
-            {answer?.note && <small>{answer.note}</small>}
           </div>
           <p className="fine">{t.chat.disclaimer}</p>
         </section>

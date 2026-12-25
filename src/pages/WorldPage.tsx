@@ -95,7 +95,6 @@ export default function WorldPage({ t, lang }: { t: Copy; lang: Lang }) {
                 <button type="submit" disabled={chat.loading || !input.trim()}>{t.chat.send}</button>
               </form>
               {(chat.loading || chat.error || chat.answer) && <p className="reply">{chat.loading ? t.chat.thinking : chat.error ?? chat.answer?.text}</p>}
-              {chat.answer?.note && <p className="fine">{chat.answer.note}</p>}
               <p className="fine">{t.chat.disclaimer}</p>
             </>
           )}

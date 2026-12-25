@@ -4,7 +4,20 @@ import type { Copy } from "./content";
 
 export const API_URL: string = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-export interface Answer { question: string; text: string; note?: string }
+export interface Answer { question: string; text: string }
+
+// A dropped connection or a slow first start usually succeeds on the second try.
+async function request(messages: { role: string; content: string }[]) {
+  const send = () => axios.post<{ reply: string }>(`${API_URL}/api/chat`, { messages }, { timeout: 45000 });
+  try {
+    return await send();
+  } catch (err) {
+    const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+    if (status && status < 500) throw err;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return send();
+  }
+}
 
 export function useChat(t: Copy) {
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -22,14 +35,13 @@ export function useChat(t: Copy) {
     setAnswer(null);
     const messages = [...history.current, { role: "user" as const, content: question }].slice(-6);
     try {
-      const { data } = await axios.post(`${API_URL}/api/chat`, { messages }, { timeout: 45000 });
+      const { data } = await request(messages);
       history.current = [...messages, { role: "assistant", content: data.reply }];
       setAnswer({ question, text: data.reply });
     } catch (err) {
-      const prepared = t.questions.find((item) => item.q === question);
-      if (axios.isAxiosError(err) && err.response?.status === 429) setError(t.chat.rateLimit);
-      else if (prepared) setAnswer({ question, text: prepared.a, note: t.chat.canned });
-      else setError(t.chat.error);
+      console.error("Chat request failed", err);
+      const limited = axios.isAxiosError(err) && err.response?.status === 429;
+      setError(limited ? t.chat.rateLimit : t.chat.error);
     } finally {
       busy.current = false;
       setLoading(false);
