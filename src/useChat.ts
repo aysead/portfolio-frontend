@@ -6,16 +6,19 @@ export const API_URL: string = import.meta.env.VITE_API_URL || "http://localhost
 
 export interface Answer { question: string; text: string }
 
-// A dropped connection or a slow first start usually succeeds on the second try.
+// Some networks and ad blockers cut off calls to *.vercel.app. The second try therefore goes
+// through this site's own address, which vercel.json forwards to the backend.
+const RETRY_URL = import.meta.env.PROD ? "" : API_URL;
+
 async function request(messages: { role: string; content: string }[]) {
-  const send = () => axios.post<{ reply: string }>(`${API_URL}/api/chat`, { messages }, { timeout: 45000 });
+  const send = (base: string) => axios.post<{ reply: string }>(`${base}/api/chat`, { messages }, { timeout: 45000 });
   try {
-    return await send();
+    return await send(API_URL);
   } catch (err) {
     const status = axios.isAxiosError(err) ? err.response?.status : undefined;
     if (status && status < 500) throw err;
     await new Promise((resolve) => setTimeout(resolve, 1500));
-    return send();
+    return send(RETRY_URL);
   }
 }
 
