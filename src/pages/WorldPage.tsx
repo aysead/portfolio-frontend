@@ -7,8 +7,8 @@ import { secretNames, stations, type StationId } from "../world/stations";
 import "./world.css";
 
 const ui = {
-  tr: { back: "← Siteye dön", loading: "Dünya yükleniyor…", error: "3B dünya açılamadı. Tarayıcınız WebGL desteklemiyor olabilir.", keys: "Yürü: ok tuşları / WASD ya da ekrana basın · Koş: Shift · Zıpla: boşluk · Miyav: E", moved: "Devrilen", secrets: "Sürpriz", meow: "Miyav", jump: "Zıpla", sound: "Ses", on: "açık", off: "kapalı", all: "Hepsini buldunuz. Tacınız hayırlı olsun!" },
-  en: { back: "← Back to the site", loading: "Loading the world…", error: "The 3D world couldn't start. Your browser may not support WebGL.", keys: "Walk: arrows / WASD or press the ground · Run: Shift · Jump: space · Meow: E", moved: "Knocked over", secrets: "Surprises", meow: "Meow", jump: "Jump", sound: "Sound", on: "on", off: "off", all: "You found them all. Enjoy your crown!" },
+  tr: { back: "← Siteye dön", loading: "Dünya yükleniyor…", error: "3B dünya açılamadı. Tarayıcınız WebGL desteklemiyor olabilir.", keys: "Yürü: ok tuşları / WASD ya da ekrana basın · Koş: Shift · Zıpla: boşluk · Miyav: E", moved: "Devrilen", cats: "Buradaki kedi", shared: "Bu dünyadaki diğer ziyaretçiler sizi kedi olarak görür.", secrets: "Sürpriz", meow: "Miyav", jump: "Zıpla", sound: "Ses", on: "açık", off: "kapalı", all: "Hepsini buldunuz. Tacınız hayırlı olsun!" },
+  en: { back: "← Back to the site", loading: "Loading the world…", error: "The 3D world couldn't start. Your browser may not support WebGL.", keys: "Walk: arrows / WASD or press the ground · Run: Shift · Jump: space · Meow: E", moved: "Knocked over", cats: "Cats here", shared: "Other visitors in this world see you as a cat.", secrets: "Surprises", meow: "Meow", jump: "Jump", sound: "Sound", on: "on", off: "off", all: "You found them all. Enjoy your crown!" },
 };
 
 export default function WorldPage({ t, lang }: { t: Copy; lang: Lang }) {
@@ -18,6 +18,7 @@ export default function WorldPage({ t, lang }: { t: Copy; lang: Lang }) {
   const [stationId, setStationId] = useState<StationId | null>("home");
   const [score, setScore] = useState(0);
   const [secrets, setSecrets] = useState(0);
+  const [guests, setGuests] = useState(0);
   const [toast, setToast] = useState("");
   const [muted, setMuted] = useState(false);
   const [input, setInput] = useState("");
@@ -33,6 +34,7 @@ export default function WorldPage({ t, lang }: { t: Copy; lang: Lang }) {
         onError: () => setStatus("error"),
         onStation: setStationId,
         onScore: setScore,
+        onGuests: setGuests,
         onSecret: (key, count) => {
           setSecrets(count);
           setToast(count === SECRET_COUNT ? words.all : secretNames[lang][key]);
@@ -64,7 +66,8 @@ export default function WorldPage({ t, lang }: { t: Copy; lang: Lang }) {
       <div className="hud">
         <Link to="/">{words.back}</Link>
         <p>{words.keys}</p>
-        <p><b>{words.moved}: {score}</b> · <b>{words.secrets}: {secrets}/{SECRET_COUNT}</b></p>
+        <p><b>{words.moved}: {score}</b> · <b>{words.secrets}: {secrets}/{SECRET_COUNT}</b> · <b>{words.cats}: {guests + 1}</b></p>
+        <p>{words.shared}</p>
       </div>
       <div className="actions">
         <button type="button" onClick={() => setMuted(game.current?.toggleSound() ?? false)}>{words.sound}: {muted ? words.off : words.on}</button>
