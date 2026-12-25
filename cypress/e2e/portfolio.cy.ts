@@ -16,12 +16,12 @@ describe('Portfolio Frontend E2E Tests', () => {
 
   it('Main page must load successfully', () => {
     cy.contains('Ayse Asena Dagci').should('be.visible');
-    cy.contains("Ask whatever you're curious about.").should('be.visible');
+    cy.contains('Curious about Ayse?').should('be.visible');
   });
 
   it('TR/EN must work properly', () => {
     cy.contains('button', 'Türkçe').click();
-    cy.contains('Merak ettiklerinizi yazabilirsiniz.').should('be.visible');
+    cy.contains("Ayşe'yi merak mı ediyorsunuz?").should('be.visible');
   });
 
   it('Questions get an answer', () => {

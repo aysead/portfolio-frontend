@@ -29,7 +29,7 @@ export const content: Record<Lang, Copy> = {
     name: "Ayşe Asena Dağcı",
     role: "Yazılım Geliştirici · Ankara",
     nav: { notes: "Notlar", articles: "Yazılar", timeline: "Yolculuk", contact: "İletişim", switchTo: "English" },
-    headline: "Merak ettiklerinizi yazabilirsiniz.",
+    headline: "Ayşe'yi merak mı ediyorsunuz? RAG destekli asistanına sorun.",
     questions: [
       { q: "Ayşe şu an ne yapıyor?", a: "2022’den beri ASELSAN’da web, mobil ve gerçek zamanlı backend geliştiriyor; bir yandan da Hacettepe’de Yapay Zekâ yüksek lisansı yapıyor." },
       { q: "Yapay zekâ alanında neler biliyor?", a: "LLM entegrasyonu, RAG, AI ajanları, anomali tespiti ve Edge AI üzerine akademik ve uygulamalı deneyimi var." },
@@ -60,7 +60,7 @@ export const content: Record<Lang, Copy> = {
     name: "Ayse Asena Dagci",
     role: "Software Developer · Ankara",
     nav: { notes: "Notes", articles: "Articles", timeline: "Timeline", contact: "Contact", switchTo: "Türkçe" },
-    headline: "Ask whatever you're curious about.",
+    headline: "Curious about Ayse? Ask the RAG-powered assistant.",
     questions: [
       { q: "What is Ayse doing now?", a: "Building web, mobile and real-time backend software at ASELSAN since 2022, while studying for a master's degree in AI at Hacettepe University." },
       { q: "What is Ayse's AI experience?", a: "Academic and hands-on work with LLM integration, RAG, AI agents, anomaly detection and Edge AI." },
