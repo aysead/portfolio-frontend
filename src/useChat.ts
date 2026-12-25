@@ -4,7 +4,23 @@ import type { Copy } from "./content";
 
 export const API_URL: string = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-export interface Answer { question: string; text: string; note?: string }
+export interface Answer { question: string; text: string }
+
+// Some networks and ad blockers cut off calls to *.vercel.app. The second try therefore goes
+// through this site's own address, which vercel.json forwards to the backend.
+const RETRY_URL = import.meta.env.PROD ? "" : API_URL;
+
+async function request(messages: { role: string; content: string }[]) {
+  const send = (base: string) => axios.post<{ reply: string }>(`${base}/api/chat`, { messages }, { timeout: 45000 });
+  try {
+    return await send(API_URL);
+  } catch (err) {
+    const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+    if (status && status < 500) throw err;
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    return send(RETRY_URL);
+  }
+}
 
 export function useChat(t: Copy) {
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -22,14 +38,13 @@ export function useChat(t: Copy) {
     setAnswer(null);
     const messages = [...history.current, { role: "user" as const, content: question }].slice(-6);
     try {
-      const { data } = await axios.post(`${API_URL}/api/chat`, { messages }, { timeout: 45000 });
+      const { data } = await request(messages);
       history.current = [...messages, { role: "assistant", content: data.reply }];
       setAnswer({ question, text: data.reply });
     } catch (err) {
-      const prepared = t.questions.find((item) => item.q === question);
-      if (axios.isAxiosError(err) && err.response?.status === 429) setError(t.chat.rateLimit);
-      else if (prepared) setAnswer({ question, text: prepared.a, note: t.chat.canned });
-      else setError(t.chat.error);
+      console.error("Chat request failed", err);
+      const limited = axios.isAxiosError(err) && err.response?.status === 429;
+      setError(limited ? t.chat.rateLimit : t.chat.error);
     } finally {
       busy.current = false;
       setLoading(false);

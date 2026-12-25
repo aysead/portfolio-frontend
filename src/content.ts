@@ -6,7 +6,7 @@ export const links = {
   medium: "https://medium.com/@ayseadagci",
 };
 
-interface Question { q: string; a: string }
+interface Question { q: string }
 
 export interface Copy {
   name: string; role: string;
@@ -15,9 +15,11 @@ export interface Copy {
   questions: Question[];
   chat: {
     placeholder: string; send: string; idle: string; thinking: string;
-    canned: string; error: string; rateLimit: string; disclaimer: string;
+    error: string; rateLimit: string; disclaimer: string;
   };
   cat: { title: string; hint: string };
+  projectsTitle: string;
+  projects: { name: string; about: string }[];
   timelineTitle: string;
   timeline: { year: string; text: string }[];
   closing: string;
@@ -27,29 +29,35 @@ export interface Copy {
 export const content: Record<Lang, Copy> = {
   tr: {
     name: "Ayşe Asena Dağcı",
-    role: "Yazılım Geliştirici · Ankara",
+    role: "Kıdemli Yazılım Tasarım Mühendisi",
     nav: { notes: "Notlar", articles: "Yazılar", timeline: "Yolculuk", contact: "İletişim", switchTo: "English" },
-    headline: "Ayşe'yi merak mı ediyorsunuz? RAG destekli asistanına sorun.",
+    headline: "Merhaba, ben Ayşe.",
     questions: [
-      { q: "Ayşe şu an ne yapıyor?", a: "2022’den beri ASELSAN’da web, mobil ve gerçek zamanlı backend geliştiriyor; bir yandan da Hacettepe’de Yapay Zekâ yüksek lisansı yapıyor." },
-      { q: "Yapay zekâ alanında neler biliyor?", a: "LLM entegrasyonu, RAG, AI ajanları, anomali tespiti ve Edge AI üzerine akademik ve uygulamalı deneyimi var." },
-      { q: "Kişisel projeleri neler?", a: "LumiaApp, Maç Kaçta ve şu an kullandığınız bu asistan." },
-      { q: "Tasarımla arası nasıl?", a: "Geliştirdiği mobil uygulamalardan birinin UI/UX tasarımı iF Design Award kazandı." },
+      { q: "Ayşe şu an ne yapıyor?" },
+      { q: "Yapay zekâ alanında neler biliyor?" },
+      { q: "Kişisel projeleri neler?" },
+      { q: "Tasarımla arası nasıl?" },
     ],
     chat: {
       placeholder: "Sorunuzu yazın", send: "Sor",
       idle: "Bir soru seçin ya da kendiniz yazın.",
       thinking: "Düşünüyorum…",
-      canned: "Asistana şu an ulaşılamıyor, bu hazır bir cevap.",
-      error: "Şu an cevap veremiyorum. Lütfen biraz sonra tekrar deneyin.",
+      error: "Cevap alınamadı. Lütfen tekrar deneyin.",
       rateLimit: "Kısa sürede çok soru geldi. Birkaç dakika bekleyip tekrar deneyin.",
       disclaimer: "Yapay zekâ cevapları hatalı olabilir. Mesajlar EVREN yapay zekâ platformunda işlenir; kişisel bilgi yazmayın.",
     },
     cat: { title: "Bir de oynayarak gezin", hint: "Kediye tıklayın" },
+    projectsTitle: "Projelerim",
+    projects: [
+      { name: "LumiaApp", about: "Günlük motivasyon uygulaması" },
+      { name: "Maç Kaçta", about: "Canlı maç programı ve yayın kanalları" },
+      { name: "RAG asistanı", about: "Bu sitedeki soru-cevap sistemi" },
+      { name: "Kedi dünyası", about: "Birlikte gezilen 3B portfolyo" },
+    ],
     timelineTitle: "Yolculuk",
     timeline: [
       { year: "2017", text: "Gazi Üniversitesi, Bilgisayar Mühendisliği" },
-      { year: "2022", text: "ASELSAN, Yazılım Geliştirici" },
+      { year: "2022", text: "ASELSAN, yazılım mühendisliği" },
       { year: "2025", text: "LumiaApp ve Maç Kaçta" },
       { year: "2026", text: "Hacettepe, Yapay Zekâ yüksek lisansı" },
     ],
@@ -58,29 +66,35 @@ export const content: Record<Lang, Copy> = {
   },
   en: {
     name: "Ayse Asena Dagci",
-    role: "Software Developer · Ankara",
+    role: "Senior Software Design Engineer",
     nav: { notes: "Notes", articles: "Articles", timeline: "Timeline", contact: "Contact", switchTo: "Türkçe" },
-    headline: "Curious about Ayse? Ask the RAG-powered assistant.",
+    headline: "Hi, I'm Ayse.",
     questions: [
-      { q: "What is Ayse doing now?", a: "Building web, mobile and real-time backend software at ASELSAN since 2022, while studying for a master's degree in AI at Hacettepe University." },
-      { q: "What is Ayse's AI experience?", a: "Academic and hands-on work with LLM integration, RAG, AI agents, anomaly detection and Edge AI." },
-      { q: "Any personal projects?", a: "LumiaApp, Maç Kaçta and the assistant you are using right now." },
-      { q: "Is Ayse good at design?", a: "One of the mobile apps Ayse built won an iF Design Award for its UI/UX design." },
+      { q: "What is Ayse doing now?" },
+      { q: "What is Ayse's AI experience?" },
+      { q: "Any personal projects?" },
+      { q: "Is Ayse good at design?" },
     ],
     chat: {
       placeholder: "Type your question", send: "Ask",
       idle: "Pick a question or write your own.",
       thinking: "Thinking…",
-      canned: "The assistant can't be reached right now, so this is a prepared answer.",
-      error: "I can't answer right now. Please try again in a moment.",
+      error: "Couldn't get an answer. Please try again.",
       rateLimit: "Too many questions in a short time. Please wait a few minutes.",
       disclaimer: "AI answers may be wrong. Messages are processed by the EVREN AI platform; please don't share personal data.",
     },
     cat: { title: "Or explore it as a game", hint: "Click the cat" },
+    projectsTitle: "My projects",
+    projects: [
+      { name: "LumiaApp", about: "Daily motivation app" },
+      { name: "Maç Kaçta", about: "Live match times and TV channels" },
+      { name: "RAG assistant", about: "The Q&A system on this site" },
+      { name: "Cat world", about: "A 3D portfolio you explore together" },
+    ],
     timelineTitle: "Timeline",
     timeline: [
       { year: "2017", text: "Gazi University, Computer Engineering" },
-      { year: "2022", text: "ASELSAN, Software Developer" },
+      { year: "2022", text: "ASELSAN, software engineering" },
       { year: "2025", text: "LumiaApp and Maç Kaçta" },
       { year: "2026", text: "Hacettepe University, MSc in AI" },
     ],

@@ -55,9 +55,24 @@ export default function HomePage({ t, noteCount, onToggleLang }: { t: Copy; note
           <div className="answer" aria-live="polite">
             {answer && <small>{answer.question}</small>}
             <p>{loading ? t.chat.thinking : error ?? answer?.text ?? t.chat.idle}</p>
-            {answer?.note && <small>{answer.note}</small>}
           </div>
           <p className="fine">{t.chat.disclaimer}</p>
+        </section>
+
+        <section className="projects" aria-label={t.projectsTitle}>
+          <div className="track">
+            {/* The second copy only exists so the loop has no gap. */}
+            {[false, true].map((copy) => (
+              <ul key={String(copy)} aria-hidden={copy || undefined}>
+                {[...t.projects, ...t.projects].map((project, i) => (
+                  <li key={i} aria-hidden={i >= t.projects.length || undefined}>
+                    <b>{project.name}</b>
+                    <span>{project.about}</span>
+                  </li>
+                ))}
+              </ul>
+            ))}
+          </div>
         </section>
 
         <section id="timeline" aria-labelledby="timeline-title">
