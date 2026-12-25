@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import axios from "axios";
-import { cardForSection, type CardId, type Copy } from "./content";
+import type { Copy } from "./content";
 
 export const API_URL: string = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
-export interface Answer { question: string; text: string; sources: CardId[]; note?: string }
+export interface Answer { question: string; text: string; note?: string }
 
 export function useChat(t: Copy) {
   const [answer, setAnswer] = useState<Answer | null>(null);
@@ -24,13 +24,11 @@ export function useChat(t: Copy) {
     try {
       const { data } = await axios.post(`${API_URL}/api/chat`, { messages }, { timeout: 45000 });
       history.current = [...messages, { role: "assistant", content: data.reply }];
-      const found: (CardId | null)[] = (data.sources ?? []).map(cardForSection);
-      const sources = [...new Set(found.filter((id): id is CardId => id !== null))];
-      setAnswer({ question, text: data.reply, sources });
+      setAnswer({ question, text: data.reply });
     } catch (err) {
       const prepared = t.questions.find((item) => item.q === question);
       if (axios.isAxiosError(err) && err.response?.status === 429) setError(t.chat.rateLimit);
-      else if (prepared) setAnswer({ question, text: prepared.a, sources: prepared.sources, note: t.chat.canned });
+      else if (prepared) setAnswer({ question, text: prepared.a, note: t.chat.canned });
       else setError(t.chat.error);
     } finally {
       busy.current = false;

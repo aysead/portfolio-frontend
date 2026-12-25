@@ -1,13 +1,12 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
-import { links, type CardId, type Copy } from "../content";
+import { links, type Copy } from "../content";
 import { useChat } from "../useChat";
 import "./home.css";
 
 export default function HomePage({ t, noteCount, onToggleLang }: { t: Copy; noteCount: number; onToggleLang: () => void }) {
   const { ask, answer, loading, error } = useChat(t);
   const [input, setInput] = useState("");
-  const used: CardId[] = answer?.sources ?? [];
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
@@ -34,10 +33,7 @@ export default function HomePage({ t, noteCount, onToggleLang }: { t: Copy; note
         </header>
 
         <section className="hero">
-          <div>
-            <h1>{t.headline[0]} <em>{t.headline[1]}</em></h1>
-            <p>{t.lede}</p>
-          </div>
+          <h1>{t.headline}</h1>
           <Link to="/dunya" className="cat">
             <img src="/models/cat-sitting.png" alt="" width={300} height={300} />
             <span>{t.cat.title}<small>{t.cat.hint}</small></span>
@@ -57,30 +53,11 @@ export default function HomePage({ t, noteCount, onToggleLang }: { t: Copy; note
             <button type="submit" disabled={loading || !input.trim()}>{t.chat.send}</button>
           </form>
           <div className="answer" aria-live="polite">
-            {answer && <small>{answer.question}{used.length > 0 && ` · ${t.chat.used}: ${used.length}`}</small>}
+            {answer && <small>{answer.question}</small>}
             <p>{loading ? t.chat.thinking : error ?? answer?.text ?? t.chat.idle}</p>
             {answer?.note && <small>{answer.note}</small>}
           </div>
           <p className="fine">{t.chat.disclaimer}</p>
-        </section>
-
-        <section aria-labelledby="cards-title">
-          <h2 id="cards-title">{t.cardsTitle}</h2>
-          <ul className={used.length ? "cards picking" : "cards"}>
-            {t.cards.map((card) => {
-              const rank = used.indexOf(card.id);
-              return (
-                <li key={card.id} className={rank >= 0 ? "hit" : undefined}>
-                  <div className="tag">
-                    <span>{card.tag}</span>
-                    {rank >= 0 && <b>{t.chat.source} {rank + 1}</b>}
-                  </div>
-                  <h3>{card.title}</h3>
-                  <p>{card.body}</p>
-                </li>
-              );
-            })}
-          </ul>
         </section>
 
         <section id="timeline" aria-labelledby="timeline-title">
