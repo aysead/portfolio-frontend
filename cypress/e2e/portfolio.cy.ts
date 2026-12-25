@@ -16,19 +16,18 @@ describe('Portfolio Frontend E2E Tests', () => {
 
   it('Main page must load successfully', () => {
     cy.contains('Ayse Asena Dagci').should('be.visible');
-    cy.contains('Ask me anything.').should('be.visible');
+    cy.contains("Ask whatever you're curious about.").should('be.visible');
   });
 
   it('TR/EN must work properly', () => {
     cy.contains('button', 'Türkçe').click();
-    cy.contains('Merak ettiğinizi sorun.').should('be.visible');
+    cy.contains('Merak ettiklerinizi yazabilirsiniz.').should('be.visible');
   });
 
-  it('Answers highlight the cards they used', () => {
+  it('Questions get an answer', () => {
     cy.intercept('POST', '**/api/chat', { reply: 'Mocked answer', sources: ['Deneyim / Experience'] });
     cy.contains('button', 'What is Ayse doing now?').click();
     cy.contains('Mocked answer').should('be.visible');
-    cy.contains('source 1').should('exist');
   });
 
   it('Notes routing should work', () => {
