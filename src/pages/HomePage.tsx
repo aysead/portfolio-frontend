@@ -75,6 +75,10 @@ export default function HomePage({ t, noteCount, onToggleLang }: { t: Copy; note
           </div>
         </section>
 
+        <a className="astro" href={links.astrology} target="_blank" rel="noopener noreferrer">
+          <span aria-hidden="true">✦</span> {t.astrology} <span aria-hidden="true">→</span>
+        </a>
+
         <section id="timeline" aria-labelledby="timeline-title">
           <h2 id="timeline-title">{t.timelineTitle}</h2>
           <ol className="timeline">
