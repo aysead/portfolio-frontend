@@ -4,6 +4,7 @@ export const links = {
   linkedin: "https://www.linkedin.com/in/ayse-asena/",
   github: "https://github.com/aysead",
   medium: "https://medium.com/@ayseadagci",
+  astrology: "https://novastrology.co/",
 };
 
 interface Question { q: string }
@@ -18,6 +19,7 @@ export interface Copy {
     error: string; rateLimit: string; disclaimer: string;
   };
   cat: { title: string; hint: string };
+  astrology: string;
   projectsTitle: string;
   projects: { name: string; about: string }[];
   timelineTitle: string;
@@ -47,6 +49,7 @@ export const content: Record<Lang, Copy> = {
       disclaimer: "Yapay zekâ cevapları hatalı olabilir. Mesajlar EVREN yapay zekâ platformunda işlenir; kişisel bilgi yazmayın.",
     },
     cat: { title: "Bir de oynayarak gezin", hint: "Kediye tıklayın" },
+    astrology: "Astroloji siteme bakmak istemez misiniz?",
     projectsTitle: "Projelerim",
     projects: [
       { name: "LumiaApp", about: "Günlük motivasyon uygulaması" },
@@ -84,6 +87,7 @@ export const content: Record<Lang, Copy> = {
       disclaimer: "AI answers may be wrong. Messages are processed by the EVREN AI platform; please don't share personal data.",
     },
     cat: { title: "Or explore it as a game", hint: "Click the cat" },
+    astrology: "Fancy a look at my astrology site?",
     projectsTitle: "My projects",
     projects: [
       { name: "LumiaApp", about: "Daily motivation app" },
